@@ -1,0 +1,634 @@
+:root {
+  color-scheme: dark;
+  --background: #12121f;
+  --panel: #1c1c30;
+  --panel-raised: #25253d;
+  --border: #3a3a5c;
+  --text: #e8e6e3;
+  --text-quiet: #9a98b0;
+  --green: #5bd17a;
+  --yellow: #ffd166;
+  --red: #ef6b6b;
+  --joker: #b58cff;
+  --doing: #4fb3ff;
+  font-family: "Courier New", monospace;
+  background: var(--background);
+  color: var(--text);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+}
+
+.progress {
+  flex: 1 1 200px;
+  min-width: 160px;
+  max-width: 420px;
+}
+
+.progress-track {
+  height: 10px;
+  background: var(--panel);
+  border: 2px solid var(--border);
+}
+
+#progress-bar {
+  height: 100%;
+  width: 0;
+  background: var(--green);
+  transition: width 300ms;
+}
+
+#progress-text {
+  font-size: 12px;
+  color: var(--text-quiet);
+}
+
+.views {
+  display: flex;
+  border: 2px solid var(--border);
+}
+
+.views button {
+  font: inherit;
+  padding: 6px 12px;
+  background: transparent;
+  color: var(--text-quiet);
+  border: 0;
+  cursor: pointer;
+}
+
+.views button.active {
+  background: var(--panel-raised);
+  color: var(--text);
+}
+
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+/* ---------- tiles ---------- */
+
+.sprite {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  background-image: url("/assets/tileset.png");
+  background-size: 576px 1056px;
+  image-rendering: pixelated;
+}
+
+.tile {
+  --accent: var(--joker);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  padding: 12px;
+  font: inherit;
+  text-align: left;
+  color: var(--text);
+  background: var(--panel);
+  border: 2px solid var(--border);
+  border-left: 6px solid var(--accent);
+  cursor: pointer;
+  transition: transform 120ms, border-color 120ms;
+}
+
+.tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+
+.tile.locked {
+  opacity: 0.5;
+}
+
+.tile.status-done {
+  background: color-mix(in srgb, var(--green) 12%, var(--panel));
+}
+
+.tier-green { --accent: var(--green); }
+.tier-yellow { --accent: var(--yellow); }
+.tier-red { --accent: var(--red); }
+.tier-joker { --accent: var(--joker); }
+
+.tile-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tile-number {
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--accent);
+}
+
+.tile-title {
+  font-weight: bold;
+}
+
+.tile-lock {
+  font-size: 12px;
+  color: var(--text-quiet);
+}
+
+.tile-status,
+.status-button {
+  align-self: flex-start;
+  font-size: 12px;
+  padding: 2px 8px;
+  border: 1px solid currentColor;
+}
+
+.pill-todo { color: var(--text-quiet); }
+.pill-doing { color: var(--doing); }
+.pill-done { color: var(--green); }
+
+/* ---------- skill tree ---------- */
+
+.tree {
+  position: relative;
+}
+
+/* The wires, drawn under the gates and the cards. */
+.tree-wires {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.tree-row {
+  position: relative;
+  z-index: 1;
+  margin-top: 48px;
+}
+
+.tree-row:first-of-type {
+  margin-top: 0;
+}
+
+.tier-start { --accent: var(--yellow); }
+
+/* A gate: the tier's name, what it is for, and what opens it. */
+.tree-gate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 56px;
+  padding: 10px 18px;
+  text-align: center;
+  background: var(--panel);
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 0 4px var(--background), 0 0 18px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+.tree-gate.locked {
+  border-style: dashed;
+  border-color: var(--border);
+  box-shadow: 0 0 0 4px var(--background);
+}
+
+.tree-gate h2 {
+  margin: 0;
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+
+.row-hint {
+  font-size: 12px;
+  color: var(--text-quiet);
+}
+
+.gate-condition {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--accent);
+}
+
+.tree-gate.locked .gate-condition {
+  color: var(--text-quiet);
+}
+
+/* A gate with an introduction card: clickable, like a card. */
+.tree-gate.has-intro {
+  cursor: pointer;
+  transition: transform 120ms;
+}
+
+.tree-gate.has-intro:hover {
+  transform: translateY(-2px);
+}
+
+.tree-gate.has-intro:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.gate-intro {
+  margin-top: 4px;
+  padding: 2px 10px;
+  font-size: 12px;
+  font-weight: bold;
+  color: var(--background);
+  background: var(--accent);
+}
+
+.tree-gate.locked .gate-intro {
+  color: var(--text);
+  background: var(--panel-raised);
+}
+
+/* Cards centered under their gate, like branches of a tree. */
+.row-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px 16px;
+}
+
+.tree .tile {
+  position: relative;
+  z-index: 1;
+  flex: 0 1 180px;
+  min-width: 160px;
+}
+
+/* Wires: lit in the tier's color when the card can be played, green once done, dim and dashed while locked. */
+.wire {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.wire.open {
+  stroke: var(--accent);
+  filter: drop-shadow(0 0 4px var(--accent));
+}
+
+.wire.done {
+  stroke: var(--green);
+  filter: drop-shadow(0 0 4px var(--green));
+}
+
+.wire.locked {
+  stroke: var(--border);
+  stroke-dasharray: 6 6;
+}
+
+.wire-end {
+  stroke-dasharray: none;
+  fill: var(--background);
+}
+
+/* ---------- kanban ---------- */
+
+.kanban {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+.kanban-column {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 240px;
+  padding: 12px;
+  background: color-mix(in srgb, var(--panel) 50%, var(--background));
+  border: 2px solid var(--border);
+  transition: border-color 120ms, background 120ms;
+}
+
+/* While a card is dragged, every column shows it can take it; the one under the pointer lights up. */
+.dragging-card .kanban-column {
+  border-style: dashed;
+}
+
+.kanban-column.drop-target {
+  border-color: var(--doing);
+  background: color-mix(in srgb, var(--doing) 12%, var(--panel));
+}
+
+.column-done.drop-target {
+  border-color: var(--green);
+  background: color-mix(in srgb, var(--green) 12%, var(--panel));
+}
+
+.column-empty {
+  margin: auto 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-quiet);
+}
+
+.tile[draggable="true"] {
+  cursor: grab;
+}
+
+.tile.dragging {
+  opacity: 0.4;
+  cursor: grabbing;
+}
+
+.tile:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.kanban-column h2 {
+  margin: 0 0 4px;
+  font-size: 15px;
+}
+
+/*
+ * Kanban on a wide screen: the page itself never scrolls. The board fills the
+ * screen under the menu, and each column scrolls on its own, title pinned.
+ */
+@media (min-width: 721px) {
+  body.kanban-view {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .kanban-view main {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+  }
+
+  .kanban-view #board {
+    height: 100%;
+  }
+
+  .kanban-view .kanban-column {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    /* The pinned title brings its own top spacing. */
+    padding-top: 0;
+  }
+
+  .kanban-view .kanban-column h2 {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    margin: 0;
+    padding: 12px 0 8px;
+    /* Same background as its column, also while a card is dragged over it. */
+    background: inherit;
+  }
+}
+
+@media (max-width: 720px) {
+  .kanban {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- drawer ---------- */
+
+#backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  background: rgb(0 0 0 / 50%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/*
+ * Slide and fade only once the page is drawn (body.ready, set by main.ts).
+ * The styles arrive after the first paint, so without this the closed drawer
+ * would be seen sliding away each time the page opens.
+ */
+.ready #backdrop {
+  transition: opacity 200ms;
+}
+
+.ready #drawer {
+  transition: transform 200ms;
+}
+
+#backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 4;
+  width: min(640px, 100%);
+  overflow-y: auto;
+  background: var(--panel);
+  border-left: 2px solid var(--border);
+  transform: translateX(100%);
+}
+
+#drawer.open {
+  transform: translateX(0);
+}
+
+/* While the drawer is open, only the drawer scrolls: the board behind stays put. */
+#drawer {
+  overscroll-behavior: contain;
+}
+
+html:has(#drawer.open),
+html:has(#drawer.open) body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+html:has(#drawer.open) .kanban-column {
+  overflow-y: hidden;
+}
+
+.drawer-content {
+  position: relative;
+  padding: 24px;
+}
+
+.drawer-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font: inherit;
+  font-size: 18px;
+  background: transparent;
+  color: var(--text-quiet);
+  border: 0;
+  cursor: pointer;
+}
+
+.drawer-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-right: 32px;
+}
+
+.drawer-header h1 {
+  margin: 4px 0 0;
+  font-size: 22px;
+}
+
+.drawer-tier {
+  font-size: 12px;
+  color: var(--accent);
+}
+
+.status-row {
+  display: flex;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.status-button {
+  font: inherit;
+  font-size: 13px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.status-button.active {
+  background: color-mix(in srgb, currentColor 20%, transparent);
+  font-weight: bold;
+}
+
+.status-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.drawer-lock {
+  color: var(--text-quiet);
+}
+
+.command {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 8px;
+  padding: 12px;
+  background: var(--background);
+  border: 2px dashed var(--accent);
+}
+
+.command-label {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  color: var(--text-quiet);
+}
+
+.command code {
+  overflow-wrap: anywhere;
+}
+
+.copy {
+  align-self: start;
+  font: inherit;
+  font-size: 12px;
+  padding: 4px 10px;
+  background: var(--panel-raised);
+  color: var(--text);
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+
+/* ---------- rendered card ---------- */
+
+.card-body {
+  line-height: 1.5;
+}
+
+.card-body h3 {
+  margin: 24px 0 8px;
+  font-size: 16px;
+  color: var(--accent);
+}
+
+.card-body code {
+  padding: 1px 4px;
+  background: var(--background);
+}
+
+.card-body pre {
+  padding: 12px;
+  overflow-x: auto;
+  background: var(--background);
+}
+
+.card-body blockquote {
+  margin: 12px 0;
+  padding: 8px 12px;
+  border-left: 4px solid var(--accent);
+  background: var(--background);
+}
+
+.card-body a {
+  color: var(--doing);
+}
+
+.card-body ul,
+.card-body ol {
+  padding-left: 20px;
+}
+
+.card-body li.task {
+  list-style: none;
+  margin-left: -20px;
+}
+
+.card-body li.task input {
+  accent-color: var(--green);
+}
+
+.card-body li.task input:checked + span {
+  color: var(--text-quiet);
+  text-decoration: line-through;
+}
+
+.card-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.card-body th,
+.card-body td {
+  padding: 6px;
+  text-align: left;
+  border: 1px solid var(--border);
+}
+
+/* Inside the game page's tab, the game page's menu is already above: keep only the board's tools. */
+.embedded .menu-brand,
+.embedded .menu-tabs {
+  display: none;
+}
+
+.embedded .menu {
+  position: static;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}

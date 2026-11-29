@@ -9,6 +9,8 @@ import { step } from "./logic/step";
 import type { Action, GameState } from "./logic/types";
 import { drawHud } from "./render/hud";
 import { drawGame, loadTileset } from "./render/renderer";
+import "./menu.css";
+import { isGameVisible, setUpTabs } from "./menu";
 import "./style.css";
 
 /** Arrows, ZQSD (AZERTY) and WASD (QWERTY) all move; space waits. */
@@ -52,8 +54,9 @@ function fitZoom(state: GameState): number {
   const width = mapPixelWidth(state);
   const height = state.map.rows.length * 16;
   const wide = window.innerWidth > WIDE_SCREEN;
+  const menuHeight = document.querySelector(".menu")?.getBoundingClientRect().height ?? 0;
   const availableWidth = window.innerWidth - (wide ? SIDE_PANEL_WIDTH + 24 : 0) - 40;
-  const availableHeight = wide ? window.innerHeight - 40 : Number.POSITIVE_INFINITY;
+  const availableHeight = wide ? window.innerHeight - menuHeight - 40 : Number.POSITIVE_INFINITY;
   return Math.max(1, Math.min(MAX_ZOOM, availableWidth / width, availableHeight / height));
 }
 
@@ -83,9 +86,12 @@ async function start(): Promise<void> {
     drawHud(hud, messages, state, seed);
   };
 
+  setUpTabs();
   window.addEventListener("keydown", (event) => {
     // Cmd, Ctrl or Alt + a key is a browser shortcut (reload, bookmark…), not a move.
     if (event.ctrlKey || event.metaKey || event.altKey) return;
+    // The board is shown: the keys are not for the game.
+    if (!isGameVisible()) return;
     if (event.key === "r" || event.key === "R") {
       seed = pickSeed();
       state = newGame(seed);

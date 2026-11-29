@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dojos &amp; Dragons — Cartes</title>
+  </head>
+  <body>
+    <nav class="menu" aria-label="Menu">
+      <a class="menu-brand" href="/">⚔️ DOJOS &amp; DRAGONS</a>
+      <div class="menu-tabs">
+        <a class="menu-tab" href="/">🎮 Le jeu</a>
+        <a class="menu-tab" href="/deck/" aria-current="page">🗺️ Les cartes</a>
+      </div>
+      <div class="menu-tools">
+        <div class="progress">
+          <div class="progress-track"><div id="progress-bar"></div></div>
+          <span id="progress-text"></span>
+        </div>
+        <div class="views" role="group" aria-label="Vue">
+          <button type="button" data-view="tree">Arbre</button>
+          <button type="button" data-view="kanban">Kanban</button>
+        </div>
+      </div>
+    </nav>
+    <main><div id="board"></div></main>
+    <div id="backdrop"></div>
+    <aside id="drawer" aria-label="Carte"></aside>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

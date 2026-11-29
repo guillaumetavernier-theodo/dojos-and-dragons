@@ -1,0 +1,71 @@
+/*
+ * The menu shared by the game and the card board: the name of the dojo on the
+ * left, a tab per page, and room on the right for the page's own tools.
+ */
+.menu {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  width: 100%;
+  padding: 12px 16px;
+  box-sizing: border-box;
+  font-family: "Courier New", monospace;
+  background: #12121f;
+  border-bottom: 2px solid #3a3a5c;
+}
+
+.menu-brand {
+  margin: 0;
+  font-size: 20px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #e8e6e3;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.menu-tabs {
+  display: flex;
+  gap: 4px;
+}
+
+.menu-tab {
+  padding: 8px 14px;
+  font-size: 15px;
+  font-weight: bold;
+  color: #9a98b0;
+  text-decoration: none;
+  border: 2px solid transparent;
+  border-bottom-width: 4px;
+}
+
+.menu-tab:hover {
+  color: #e8e6e3;
+  background: #1c1c30;
+}
+
+.menu-tab[aria-current="page"] {
+  color: #e8e6e3;
+  background: #25253d;
+  border-color: #3a3a5c;
+  border-bottom-color: #ffd166;
+}
+
+.menu-tab:focus-visible {
+  outline: 2px solid #ffd166;
+  outline-offset: 2px;
+}
+
+/* The page's own tools (the board's progress and view switch) take the rest of the bar. */
+.menu-tools {
+  display: flex;
+  flex: 1 1 320px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px 24px;
+}
