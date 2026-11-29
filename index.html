@@ -6,7 +6,25 @@
     <title>Dojos &amp; Dragons</title>
   </head>
   <body>
-    <canvas id="game"></canvas>
+    <main class="game">
+      <div class="stage"><canvas id="game"></canvas></div>
+      <aside class="side">
+        <div id="hud"></div>
+        <section class="journal" aria-label="Journal">
+          <h2>Journal</h2>
+          <ol id="messages"></ol>
+        </section>
+        <section class="controls" aria-label="Commandes">
+          <h2>Commandes</h2>
+          <dl>
+            <dt><kbd>←↑→↓</kbd><kbd>ZQSD</kbd></dt><dd>Bouger, attaquer</dd>
+            <dt><kbd>Espace</kbd></dt><dd>Attendre</dd>
+            <dt><kbd>R</kbd></dt><dd>Nouvelle partie</dd>
+          </dl>
+          <p class="tips"><code>?seed=42</code> dans l'URL : rejouer une partie</p>
+        </section>
+      </aside>
+    </main>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
