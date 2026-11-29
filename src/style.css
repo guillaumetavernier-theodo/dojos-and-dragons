@@ -1,0 +1,177 @@
+:root {
+  color-scheme: dark;
+  font-family: "Courier New", monospace;
+  background: #12121f;
+  color: #e8e6e3;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #12121f;
+}
+
+#game {
+  image-rendering: pixelated;
+  border: 2px solid #3a3a5c;
+}
+
+#messages li:first-child {
+  color: #ffd166;
+}
+
+#messages li:not(:first-child) {
+  opacity: 0.6;
+}
+
+/*
+ * The page under the menu: the map on the left, a side panel on the right
+ * (status, bag, journal, controls). The journal has a fixed height and scrolls,
+ * so a long message never pushes or covers anything else.
+ */
+.game {
+  display: grid;
+  grid-template-columns: auto 300px;
+  justify-content: center;
+  align-items: start;
+  gap: 16px 24px;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.stage {
+  min-width: 0;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+#hud {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.journal {
+  padding: 8px 12px;
+  background: #1c1c30;
+  border: 2px solid #3a3a5c;
+}
+
+.journal h2 {
+  margin: 0 0 6px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #9a98b0;
+}
+
+#messages {
+  height: 10em;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+#messages li + li {
+  margin-top: 4px;
+}
+
+/* The controls: one line per action, the keys drawn as keycaps. */
+.controls h2 {
+  margin: 0 0 8px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #9a98b0;
+}
+
+.controls dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 12px;
+  align-items: center;
+  margin: 0;
+  font-size: 13px;
+}
+
+.controls dt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
+  color: #9a98b0;
+}
+
+.controls dd {
+  margin: 0;
+  color: #c9c7d6;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 1.4em;
+  padding: 1px 5px;
+  font: inherit;
+  font-size: 12px;
+  text-align: center;
+  color: #e8e6e3;
+  background: #25253d;
+  border: 1px solid #3a3a5c;
+  border-bottom-width: 3px;
+  border-radius: 3px;
+}
+
+.tips {
+  margin: 10px 0 0;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #77758c;
+}
+
+.tips code {
+  color: #ffd166;
+  white-space: nowrap;
+}
+
+/* Narrow screen: the side panel goes under the map. */
+@media (max-width: 900px) {
+  .game {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+
+  .side {
+    width: min(100%, 720px);
+  }
+
+  #messages {
+    height: 8em;
+  }
+}
+
+/* The card board, shown in place of the game by the "Les cartes" tab (src/menu.ts). */
+.deck-frame {
+  display: block;
+  width: 100%;
+  height: calc(100vh - 62px);
+  height: calc(100dvh - 62px);
+  border: 0;
+}
+
+.deck-frame[hidden],
+.game[hidden] {
+  display: none;
+}
+
+/* The board scrolls inside its frame: the page itself does not. */
+body.deck-shown {
+  overflow: hidden;
+}
