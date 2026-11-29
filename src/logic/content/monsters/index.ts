@@ -3,8 +3,9 @@
  * then add it to the list below.
  */
 import type { MonsterDefinition } from "../definitions";
+import { slime } from "./slime";
 
-export const monsterDefinitions: readonly MonsterDefinition[] = [];
+export const monsterDefinitions: readonly MonsterDefinition[] = [slime];
 
 export function getMonsterDefinition(id: string): MonsterDefinition {
   const definition = monsterDefinitions.find((candidate) => candidate.id === id);
